@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WordPress Mastery Roadmap — Intern to Team Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET ────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+img,video{max-width:100%;display:block}
+button{cursor:pointer;border:none;background:none;font:inherit}
+
+/* ─── TOKENS ───────────────────────────────────────── */
+:root{
+  --bg:       #0A0B0F;
+  --bg2:      #111318;
+  --bg3:      #181B22;
+  --bg4:      #1E2229;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.12);
+
+  --txt:      #F0F0F5;
+  --txt2:     #9B9BAD;
+  --txt3:     #636378;
+
+  /* phase accent palette */
+  --c1:  #3B82F6;  /* intern – electric blue */
+  --c1b: #1D4ED8;
+  --c1s: rgba(59,130,246,.12);
+
+  --c2:  #10B981;  /* junior – emerald */
+  --c2b: #059669;
+  --c2s: rgba(16,185,129,.12);
+
+  --c3:  #F59E0B;  /* mid – amber */
+  --c3b: #D97706;
+  --c3s: rgba(245,158,11,.12);
+
+  --c4:  #EF4444;  /* senior – red */
+  --c4b: #DC2626;
+  --c4s: rgba(239,68,68,.12);
+
+  --c5:  #A78BFA;  /* lead dev – violet */
+  --c5b: #7C3AED;
+  --c5s: rgba(167,139,250,.12);
+
+  --c6:  #34D399;  /* TL – mint */
+  --c6b: #059669;
+  --c6s: rgba(52,211,153,.12);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --shadow-glow: 0 0 40px rgba(59,130,246,.15);
+  --transition: 0.22s cubic-bezier(.4,0,.2,1);
+}
+
+/* ─── BASE ──────────────────────────────────────────── */
+body{
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--txt);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+
+/* ─── GLOW ORBS ─────────────────────────────────────── */
+.orb{
+  position:fixed;border-radius:50%;pointer-events:none;filter:blur(80px);opacity:.18;z-index:0;
+}
+.orb1{width:500px;height:500px;background:var(--c1);top:-120px;left:-100px;}
+.orb2{width:400px;height:400px;background:var(--c5);bottom:-100px;right:-80px;}
+.orb3{width:300px;height:300px;background:var(--c2);top:40%;left:60%;}
+
+/* ─── LAYOUT ─────────────────────────────────────────── */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 24px;
+  position:relative;z-index:1;
+}
+
+/* ─── HERO ───────────────────────────────────────────── */
+.hero{
+  padding: 80px 0 60px;
+  text-align: center;
+  position:relative;
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(59,130,246,.1);
+  border:1px solid rgba(59,130,246,.25);
+  color:var(--c1);
+  font-family:var(--font-display);
+  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 14px;border-radius:40px;
+  margin-bottom:24px;
+}
+
+.hero h1{
+  font-family:var(--font-display);
+      font-size: clamp(36px, 6vw, 69px);
+
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-2px;
+  margin-bottom:18px;
+  background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,.5));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub{
+  font-size:clamp(15px,2.5vw,18px);
+  color:var(--txt2);
+  max-width:560px;
+  margin:0 auto 40px;
+  font-weight:300;
+  line-height:1.7;
+}
+
+/* journey strip */
+.journey-strip{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:4px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:10px 14px;
+  max-width:760px;
+  margin:0 auto 60px;
+}
+.journey-node{
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--font-display);
+  font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:5px 12px;border-radius:30px;
+  transition:var(--transition);
+  white-space:nowrap;
+}
+.journey-node:hover{filter:brightness(1.15);}
+.journey-arrow{color:var(--txt3);font-size:10px;padding:0 2px;}
+
+/* ─── STATS ROW ──────────────────────────────────────── */
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:64px;
+}
+.stat-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:20px 16px;
+  text-align:center;
+  transition:var(--transition);
+}
+.stat-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.stat-num{
+  
+  font-size:32px;font-weight:800;
+  line-height:1;margin-bottom:4px;
+  background:linear-gradient(135deg,#fff,rgba(255,255,255,.6));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-lbl{font-size:12px;color:var(--txt3);font-weight:400;letter-spacing:.02em;}
+
+/* ─── FILTER BAR ─────────────────────────────────────── */
+.filter-section{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+  margin-bottom:32px;
+}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap;}
+.filter-btn{
+  font-family:var(--font-display);
+  font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  padding:7px 16px;border-radius:30px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  color:var(--txt3);
+  transition:var(--transition);
+}
+.filter-btn:hover{border-color:var(--border2);color:var(--txt2);}
+.filter-btn.active{background:var(--c1);border-color:var(--c1);color:#fff;}
+
+.expand-btn{
+  font-family:var(--font-display);
+  font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  padding:7px 18px;border-radius:30px;
+  border:1px solid var(--border2);
+  color:var(--txt2);
+  transition:var(--transition);
+}
+.expand-btn:hover{background:var(--bg3);color:var(--txt);}
+
+/* ─── PHASE CARD ─────────────────────────────────────── */
+.phase-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  margin-bottom:16px;
+  overflow:hidden;
+  transition:border-color var(--transition), box-shadow var(--transition);
+}
+.phase-card:hover{border-color:var(--border2);}
+.phase-card.open{border-color:var(--border2);}
+
+.phase-head{
+  display:flex;align-items:center;gap:16px;
+  padding:22px 24px;
+  cursor:pointer;
+  user-select:none;
+  transition:background var(--transition);
+}
+.phase-head:hover{background:rgba(255,255,255,.02);}
+
+.phase-number{
+  font-family:var(--font-display);
+  font-size:11px;font-weight:700;letter-spacing:.08em;
+  width:28px;height:28px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+
+.phase-badge{
+  font-family:var(--font-display);
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 11px;border-radius:20px;
+  flex-shrink:0;
+}
+
+.phase-text{flex:1;min-width:0;}
+.phase-title{
+  font-family:var(--font-display);
+  font-size:17px;font-weight:700;
+  line-height:1.3;margin-bottom:2px;
+  color:var(--txt);
+}
+.phase-subtitle{font-size:13px;color:var(--txt3);font-weight:300;}
+
+.phase-meta{
+  display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  flex-shrink:0;
+}
+.phase-duration{
+  font-family:var(--font-display);
+  font-size:13px;font-weight:600;color:var(--txt2);
+}
+.phase-modules{font-size:11px;color:var(--txt3);}
+
+.phase-chevron{
+  color:var(--txt3);
+  font-size:13px;
+  transition:transform var(--transition);
+  flex-shrink:0;
+}
+.phase-card.open .phase-chevron{transform:rotate(180deg);}
+
+/* left accent bar */
+.phase-head::before{
+  content:'';
+  width:3px;height:36px;border-radius:3px;
+  flex-shrink:0;
+  opacity:0;
+  transition:opacity var(--transition);
+}
+.phase-card.open .phase-head::before{opacity:1;}
+
+/* ─── PHASE BODY ─────────────────────────────────────── */
+.phase-body{
+  display:none;
+  border-top:1px solid var(--border);
+}
+.phase-body.open{display:block;}
+
+/* progress track */
+.phase-progress{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 24px 0;
+}
+.progress-label{font-size:12px;color:var(--txt3);min-width:80px;}
+.progress-track{
+  flex:1;height:3px;
+  background:var(--border);
+  border-radius:3px;
+  overflow:hidden;
+}
+.progress-fill{height:100%;border-radius:3px;transition:width .8s ease;}
+.progress-pct{font-size:12px;color:var(--txt3);min-width:36px;text-align:right;font-family:var(--font-display);font-weight:600;}
+
+/* meta chips row */
+.phase-chips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:14px 24px 20px;
+}
+.chip{
+  font-size:12px;color:var(--txt2);
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:5px 12px;
+}
+.chip strong{color:var(--txt);font-weight:500;}
+
+/* ─── MODULE GRID ────────────────────────────────────── */
+.module-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:12px;
+  padding:0 20px 20px;
+}
+
+.module{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:18px;
+  transition:var(--transition);
+}
+.module:hover{border-color:var(--border2);background:var(--bg4);}
+
+.module-head{
+  display:flex;align-items:center;gap:9px;
+  margin-bottom:14px;
+}
+.module-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.module-name{
+  font-family:var(--font-display);
+  font-size:13px;font-weight:600;
+  color:var(--txt);line-height:1.3;
+}
+
+.topic-list{list-style:none;}
+.topic-item{
+  padding:6px 0;
+  border-bottom:1px solid var(--border);
+}
+.topic-item:last-child{border-bottom:none;}
+.topic-main{
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:13px;color:var(--txt2);
+  line-height:1.5;
+}
+.topic-main::before{
+  content:'';
+  width:4px;height:4px;border-radius:50%;
+  background:var(--txt3);flex-shrink:0;margin-top:7px;
+}
+.sub-list{
+  margin-top:4px;
+  padding-left:16px;
+}
+.sub-item{
+  font-size:11.5px;color:var(--txt3);
+  line-height:1.6;
+  padding:1px 0;
+  display:flex;gap:6px;align-items:flex-start;
+}
+.sub-item::before{content:'·';color:var(--txt3);flex-shrink:0;}
+
+/* ─── SKILLS STRIP ───────────────────────────────────── */
+.skills-strip{
+  display:flex;flex-wrap:wrap;gap:6px;
+  padding:16px 20px 20px;
+  border-top:1px solid var(--border);
+  margin-top:4px;
+}
+.skill-pill{
+  font-size:11px;font-weight:500;
+  padding:4px 11px;border-radius:20px;
+  background:var(--bg);
+  border:1px solid var(--border2);
+  color:var(--txt3);
+  transition:var(--transition);
+}
+.skill-pill:hover{color:var(--txt2);border-color:rgba(255,255,255,.2);}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+.footer{
+  text-align:center;
+  padding:60px 24px 40px;
+  position:relative;z-index:1;
+}
+.footer-title{
+  font-family:var(--font-display);
+  font-size:clamp(22px,4vw,40px);
+  font-weight:800;
+  letter-spacing:-1px;
+  margin-bottom:12px;
+  background:linear-gradient(135deg,#fff 40%,rgba(255,255,255,.4));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.footer-sub{font-size:14px;color:var(--txt3);margin-bottom:32px;}
+.footer-phases{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin-bottom:40px;
+}
+.footer-tag{
+  font-size:12px;padding:6px 14px;border-radius:20px;border:1px solid var(--border);
+  color:var(--txt3);font-family:var(--font-display);font-weight:600;font-size:11px;
+}
+.copyright{font-size:12px;color:var(--txt3);}
+
+/* ─── SCROLL TO TOP ──────────────────────────────────── */
+.scroll-top{
+  position:fixed;bottom:28px;right:28px;z-index:100;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--bg3);border:1px solid var(--border2);
+  color:var(--txt2);font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);
+  opacity:0;pointer-events:none;
+}
+.scroll-top.show{opacity:1;pointer-events:auto;}
+.scroll-top:hover{background:var(--bg4);color:var(--txt);}
+
+/* ─── DIVIDER LABEL ──────────────────────────────────── */
+.section-label{
+  font-family:var(--font-display);
+  font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--txt3);
+  padding:10px 24px 8px;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:768px){
+  .hero{padding:50px 0 40px;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .module-grid{grid-template-columns:1fr;}
+  .phase-head{padding:16px 16px;}
+  .phase-chips,.skills-strip,.module-grid{padding-left:16px;padding-right:16px;}
+  .filter-section{flex-direction:column;align-items:flex-start;}
+  .journey-strip{display:none;}
+  .phase-meta{display:none;}
+}
+@media(max-width:480px){
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .stat-num{font-size:26px;}
+  .hero h1{letter-spacing:-1px;}
+  .phase-head{gap:10px;}
+  .phase-badge{display:none;}
+  .container{padding:0 16px;}
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .5s ease both;}
+.delay1{animation-delay:.1s}
+.delay2{animation-delay:.2s}
+.delay3{animation-delay:.3s}
+.delay4{animation-delay:.4s}
+
+/* phase color bindings */
+.p1 .phase-head::before{background:var(--c1);}
+.p1 .phase-number{background:var(--c1s);color:var(--c1);}
+.p1 .phase-badge{background:var(--c1s);color:var(--c1);}
+.p1 .progress-fill{background:var(--c1);}
+.p1.open{box-shadow:0 0 0 1px var(--c1), inset 0 0 60px rgba(59,130,246,.04);}
+
+.p2 .phase-head::before{background:var(--c2);}
+.p2 .phase-number{background:var(--c2s);color:var(--c2);}
+.p2 .phase-badge{background:var(--c2s);color:var(--c2);}
+.p2 .progress-fill{background:var(--c2);}
+.p2.open{box-shadow:0 0 0 1px var(--c2), inset 0 0 60px rgba(16,185,129,.04);}
+
+.p3 .phase-head::before{background:var(--c3);}
+.p3 .phase-number{background:var(--c3s);color:var(--c3);}
+.p3 .phase-badge{background:var(--c3s);color:var(--c3);}
+.p3 .progress-fill{background:var(--c3);}
+.p3.open{box-shadow:0 0 0 1px var(--c3), inset 0 0 60px rgba(245,158,11,.04);}
+
+.p4 .phase-head::before{background:var(--c4);}
+.p4 .phase-number{background:var(--c4s);color:var(--c4);}
+.p4 .phase-badge{background:var(--c4s);color:var(--c4);}
+.p4 .progress-fill{background:var(--c4);}
+.p4.open{box-shadow:0 0 0 1px var(--c4), inset 0 0 60px rgba(239,68,68,.04);}
+
+.p5 .phase-head::before{background:var(--c5);}
+.p5 .phase-number{background:var(--c5s);color:var(--c5);}
+.p5 .phase-badge{background:var(--c5s);color:var(--c5);}
+.p5 .progress-fill{background:var(--c5);}
+.p5.open{box-shadow:0 0 0 1px var(--c5), inset 0 0 60px rgba(167,139,250,.04);}
+
+.p6 .phase-head::before{background:var(--c6);}
+.p6 .phase-number{background:var(--c6s);color:var(--c6);}
+.p6 .phase-badge{background:var(--c6s);color:var(--c6);}
+.p6 .progress-fill{background:var(--c6);}
+.p6.open{box-shadow:0 0 0 1px var(--c6), inset 0 0 60px rgba(52,211,153,.04);}
+</style>
+</head>
+<body>
+
+<!-- ambient orbs -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div class="container">
+
+  <!-- ── HERO ── -->
+  <section class="hero animate">
+    <div class="hero-badge">Krishna's Complete Learning Roadmap</div>
+    <h1>WordPress Mastery<br>Intern → Team Lead</h1>
+    <p class="hero-sub">A structured, phase-by-phase curriculum covering everything from local setup to running your own agency. 6 phases, 40+ modules, 12–18 months.</p>
+
+    <div class="journey-strip">
+      <span class="journey-node" style="background:var(--c1s);color:var(--c1);">Intern</span>
+      <span class="journey-arrow">→</span>
+      <span class="journey-node" style="background:var(--c2s);color:var(--c2);">Junior</span>
+      <span class="journey-arrow">→</span>
+      <span class="journey-node" style="background:var(--c3s);color:var(--c3);">Mid-Level</span>
+      <span class="journey-arrow">→</span>
+      <span class="journey-node" style="background:var(--c4s);color:var(--c4);">Senior</span>
+      <span class="journey-arrow">→</span>
+      <span class="journey-node" style="background:var(--c5s);color:var(--c5);">Lead Dev</span>
+      <span class="journey-arrow">→</span>
+      <span class="journey-node" style="background:var(--c6s);color:var(--c6);">Team Lead</span>
+    </div>
+  </section>
+
+  <!-- ── STATS ── -->
+  <div class="stats-row animate delay1">
+    <div class="stat-card"><div class="stat-num">6</div><div class="stat-lbl">Phases</div></div>
+    <div class="stat-card"><div class="stat-num">40+</div><div class="stat-lbl">Modules</div></div>
+    <div class="stat-card"><div class="stat-num">150+</div><div class="stat-lbl">Topics</div></div>
+    <div class="stat-card"><div class="stat-num">18<span style="font-size:18px;opacity:.6">mo</span></div><div class="stat-lbl">Full Journey</div></div>
+  </div>
+
+  <!-- ── FILTER BAR ── -->
+  <div class="filter-section animate delay2">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="filter('all',this)">All Phases</button>
+      <button class="filter-btn" onclick="filter('design',this)">Design</button>
+      <button class="filter-btn" onclick="filter('dev',this)">Development</button>
+      <button class="filter-btn" onclick="filter('ecom',this)">E-commerce</button>
+      <button class="filter-btn" onclick="filter('mgmt',this)">Management</button>
+    </div>
+    <button class="expand-btn" id="expandBtn" onclick="toggleAll()">Expand All</button>
+  </div>
+
+  <!-- ── PHASES ── -->
+  <div id="phases" class="animate delay3"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-title">Start Building Today</div>
+    <p class="footer-sub">Every expert was once a beginner. Follow the roadmap, one phase at a time.</p>
+    <div class="footer-phases">
+      <span class="footer-tag" style="color:var(--c1);border-color:var(--c1s);">Phase 1 — Foundation</span>
+      <span class="footer-tag" style="color:var(--c2);border-color:var(--c2s);">Phase 2 — Design</span>
+      <span class="footer-tag" style="color:var(--c3);border-color:var(--c3s);">Phase 3 — Dynamic</span>
+      <span class="footer-tag" style="color:var(--c4);border-color:var(--c4s);">Phase 4 — Senior Dev</span>
+      <span class="footer-tag" style="color:var(--c5);border-color:var(--c5s);">Phase 5 — Lead Dev</span>
+      <span class="footer-tag" style="color:var(--c6);border-color:var(--c6s);">Phase 6 — Team Lead</span>
+    </div>
+    <p class="copyright">WordPress Mastery Roadmap · Built for serious learners</p>
+  </footer>
+
+</div><!-- /container -->
+
+<script>
+const PHASES = [
+  {
+    cls:'p1',badge:'Intern',num:'01',
+    title:'Phase 1 — Intern Level',
+    sub:'Foundation, Environment & WordPress Core',
+    duration:'4–6 weeks',mods:8,progress:15,
+    tags:['design'],
+    color:'var(--c1)',dot:'#3B82F6',
+    chips:['Duration: 4–6 weeks','8 Modules','22 Topics','Level: Beginner'],
+    skills:['XAMPP','Local WP','cPanel','MySQL','phpMyAdmin','SSL','FTP','DNS','WordPress Admin','WP CLI basics'],
+    modules:[
+      {name:'1.1 Local Environment Setup',items:[
+        {t:'Install XAMPP / WAMP / Local WP',s:['Configure Apache & PHP versions','Understand httpd.conf basics','Manage virtual hosts locally','Test MySQL with phpMyAdmin']},
+        {t:'PHP & MySQL fundamentals',s:['PHP version compatibility matrix','Create & manage DBs via phpMyAdmin','Understand SQL: SELECT INSERT UPDATE DELETE','Data types: VARCHAR, INT, TEXT, DATETIME']},
+        {t:'Apache basics',s:['htaccess file usage & mod_rewrite','WordPress permalink rewrites','Error logs & debugging (error_log())','Folder permission best practices']},
+      ]},
+      {name:'1.2 WordPress Installation',items:[
+        {t:'Manual install (3-step)',s:['Download WP core files from wordpress.org','Create MySQL DB & user with privileges','Configure wp-config.php (DB creds + salt keys)','Run 5-minute install wizard']},
+        {t:'One-click via Softaculous',s:['Hosting cPanel → Softaculous → WordPress','Auto DB config & SSL enable','Post-install: delete sample content','Admin URL & username best practices']},
+        {t:'Migration-based install',s:['All-in-One WP Migration plugin workflow','Duplicator Pro: build + extract installer','WP CLI: wp db import / wp search-replace','Fix serialized data after domain change']},
+      ]},
+      {name:'1.3 Hosting & cPanel Mastery',items:[
+        {t:'Domain & DNS setup',s:['A record, CNAME, MX, TXT records','Nameserver propagation (24–48h)','Cloudflare DNS proxy vs DNS-only','TTL values & when to change them']},
+        {t:'File Manager & FTP',s:['Upload WP files via FileZilla (FTP/SFTP)','File permissions: 644 files, 755 dirs','SSH basics: ls, cd, chmod, nano, wget','WHM vs cPanel understanding']},
+        {t:'SSL certificate setup',s:["Let's Encrypt via cPanel (AutoSSL)",'Force HTTPS via htaccess redirect','Fix mixed content after SSL migration','HSTS header setup']},
+        {t:'Email & databases',s:['Create cPanel email accounts','SMTP vs POP3 vs IMAP differences','phpMyAdmin: import/export/repair tables','Database user privileges (SELECT, INSERT, ALL)']},
+      ]},
+      {name:'1.4 WordPress Admin Mastery',items:[
+        {t:'Dashboard & core settings',s:['General: site title, tagline, timezone','Permalink: set to /%postname%/ always','Reading: static homepage vs blog page','Discussion: comments, pingbacks, moderation']},
+        {t:'User roles & capabilities',s:['Admin, Editor, Author, Contributor, Subscriber','Custom roles with User Role Editor plugin','Password policies & 2FA (WP 2FA plugin)','Prevent subscribers from seeing admin bar']},
+        {t:'Pages vs Posts vs CPT',s:['Pages: static, hierarchical (parent/child)','Posts: chronological, categories & tags','Featured images & custom excerpts','Revisions: how to limit & restore']},
+        {t:'Media library management',s:['Image sizes: thumbnail, medium, large, full','Regenerate Thumbnails plugin after theme change','SVG support (Safe SVG plugin)','Bulk select & delete unused media']},
+        {t:'Menus, widgets & customizer',s:['Create menus & assign to theme locations','Menu items: pages, posts, custom links','Classic widgets vs Block widgets (WP 5.8+)','Theme Customizer: live preview workflow']},
+      ]},
+    ]
+  },
+  {
+    cls:'p2',badge:'Junior',num:'02',
+    title:'Phase 2 — Junior Developer',
+    sub:'Page Builders, UI Design & Plugin Integration',
+    duration:'6–10 weeks',mods:12,progress:30,
+    tags:['design'],
+    color:'var(--c2)',dot:'#10B981',
+    chips:['Duration: 6–10 weeks','12 Modules','38 Topics','Level: Beginner → Intermediate'],
+    skills:['Elementor','WPBakery','Divi','RankMath','Yoast','Wordfence','UpdraftPlus','WP Rocket','Contact Form 7','Gravity Forms','ACF basics'],
+    modules:[
+      {name:'2.1 Elementor (Deep Dive)',items:[
+        {t:'Container & Flexbox system',s:['Container vs Section (legacy sections)','Flexbox: direction, wrap, align, justify','Nested containers for complex 2D layouts','Gap control & responsive stacking']},
+        {t:'Theme Builder',s:['Header & footer templates with display conditions','Archive & single post templates','Dynamic tags: post title, excerpt, ACF field','Conditional display: page, CPT, taxonomy']},
+        {t:'Global styles system',s:['Global fonts (Primary, Secondary, Text, Accent)','Global colour palette — set once, use everywhere','Default widget fonts & spacing presets','Global CSS custom properties integration']},
+        {t:'Responsive design controls',s:['Breakpoint settings (Mobile 768, Tablet 1024, Wide 2400)','Hide/show widgets per device','Reverse column order on mobile','Fluid typography with Elementor Pro']},
+        {t:'Popup builder',s:['Trigger types: scroll, exit intent, click, time delay','Targeting rules: specific pages, logged-in users','Cookie & session frequency rules','Popup animations & overlay styling']},
+        {t:'Dynamic content (ACF)',s:['Connect ACF text/image field to widget','Loop widget for CPT archive listings','Dynamic background images from ACF','Conditional rendering with dynamic tags']},
+      ]},
+      {name:'2.2 WPBakery & Divi',items:[
+        {t:'WPBakery basics',s:['Backend vs frontend editor differences','Row/column grid with shortcode export','Custom elements via Ultimate VC Addons','Page template saving & import']},
+        {t:'Divi Builder',s:['Section → Row → Module hierarchy','Visual builder real-time editing','Global modules & global rows (sync changes)','Divi Theme Builder for header/footer/archive']},
+        {t:'Builder comparison & migration',s:['Elementor vs WPBakery vs Divi: when to use which','Clean migration between builders','Block editor (FSE) vs page builders','Builder performance considerations']},
+      ]},
+      {name:'2.3 Theme & UI Design',items:[
+        {t:'Theme installation & child themes',s:['Install from WP repo vs premium marketplace','Child theme: always use one (why critical)','Demo import with Starter Templates / One Click Demo','Theme structure: style.css, functions.php, templates']},
+        {t:'Typography system',s:['H1–H6 hierarchy & visual weight','Font pairing: Google Fonts via @import','Line-height, letter-spacing, font-size scale (1.25 ratio)','Web-safe fallback font stacks']},
+        {t:'Colour palette & spacing',s:['Primary, secondary, accent, neutral system','WCAG contrast ratio: AA = 4.5:1, AAA = 7:1','8px spacing grid: 8,16,24,32,48,64,80','Max-width containers: 1140/1200/1440px']},
+        {t:'UX & layout fundamentals',s:['CTA placement, size & contrast rules','Above-the-fold design (first 600px)','Navigation flow: primary, secondary, breadcrumb','Visual hierarchy: size, weight, colour, space','F-pattern & Z-pattern reading flow']},
+      ]},
+      {name:'2.4 SEO Plugins',items:[
+        {t:'RankMath / Yoast setup',s:['XML sitemap: include/exclude CPT & taxonomies','Meta title & description templates with variables','Schema markup: Article, FAQ, LocalBusiness, Product','Breadcrumbs enable & structured data test']},
+        {t:'On-page SEO',s:['Focus keyword placement: title, H1, first 100 words','Internal linking strategy & anchor text','Image alt text: descriptive, keyword-natural','Canonical tags to prevent duplicate content']},
+        {t:'Technical SEO basics',s:['Google Search Console: verify + sitemap submit','Index coverage: check excluded & errors','Core Web Vitals report in GSC','robots.txt: allow/disallow rules']},
+      ]},
+      {name:'2.5 Security Plugins',items:[
+        {t:'Wordfence setup',s:['Enable firewall in learning mode → extended protection','Malware scanner: scheduled daily scans','Login security: CAPTCHA + 2FA on admin','Block countries, IPs & known bots']},
+        {t:'Login & access hardening',s:['Rename /wp-admin/ URL (WPS Hide Login)','Limit login attempts (Loginizer)','Strong password policy enforcement','Disable XML-RPC if not needed']},
+        {t:'Core security settings',s:['DISALLOW_FILE_EDIT in wp-config.php','Keep WP, themes, plugins auto-updated','Remove WP version from head & feeds','Secure auth cookies: HTTPS only']},
+      ]},
+      {name:'2.6 Backup, Cache & Forms',items:[
+        {t:'UpdraftPlus backup system',s:['Daily DB + weekly full-site schedule','Cloud: Google Drive, Dropbox, S3, OneDrive','Test restore on staging quarterly','Remote backup verification checklist']},
+        {t:'Cache plugins',s:['WP Rocket (premium) vs LiteSpeed Cache (free)','Page cache vs object cache vs browser cache','Cache exclusions: WooCommerce cart, login, checkout','Preload cache after content publish']},
+        {t:'Image optimisation',s:['ShortPixel / Imagify / Smush comparison','Lossy vs lossless — when to use each','WebP auto-conversion & serving','Lazy load native (loading="lazy") + plugin']},
+        {t:'Contact forms & email',s:['WPForms vs Gravity Forms vs CF7: pros/cons','SMTP setup: FluentSMTP / WP Mail SMTP','Google reCAPTCHA v3 anti-spam integration','Conditional logic in Gravity Forms']},
+      ]},
+    ]
+  },
+  {
+    cls:'p3',badge:'Mid-Level',num:'03',
+    title:'Phase 3 — Mid-Level Developer',
+    sub:'Dynamic Data, WooCommerce & API Integrations',
+    duration:'8–12 weeks',mods:10,progress:55,
+    tags:['dev','ecom'],
+    color:'var(--c3)',dot:'#F59E0B',
+    chips:['Duration: 8–12 weeks','10 Modules','32 Topics','Level: Intermediate'],
+    skills:['ACF Pro','CPT UI','WooCommerce','Razorpay','Stripe','REST API','WP_Query','Webhooks','Zapier'],
+    modules:[
+      {name:'3.1 Advanced Custom Fields (ACF)',items:[
+        {t:'Field types mastery',s:['Text, Textarea, WYSIWYG, Image, File, Gallery','Select, Checkbox, Radio, True/False','Date Picker, Color Picker, Range, Google Map','Relationship & Post Object cross-linking fields']},
+        {t:'Field groups & conditions',s:['Assign group to Post Type, Page, User, Term, Widget','Conditional logic: show field if other field = value','Field group ordering & admin column UI','Wrapper width for multi-column admin layouts']},
+        {t:'Repeater & Flexible Content',s:['Repeater: sub-fields, min/max rows, collapsed labels','while(have_rows()) / the_sub_field() template loop','Flexible Content: multiple layout types in one field','Use case: custom page builder alternative to Elementor']},
+        {t:'Display ACF in templates',s:['the_field() vs get_field() — echo vs return','ACF + Elementor dynamic tags integration','ACF Blocks (Gutenberg): acf_register_block_type()','ACF REST API: show_in_rest per field group']},
+      ]},
+      {name:'3.2 Custom Post Types & Taxonomy',items:[
+        {t:'Register CPT (manual code)',s:['register_post_type() in functions.php','labels, supports[], rewrite slug, has_archive','enable REST API for CPT: show_in_rest => true','Custom capabilities: capability_type + map_meta_cap']},
+        {t:'CPT UI plugin',s:['Visual CPT & taxonomy creation','Export to PHP code for production deploy','Troubleshoot permalink flush after CPT changes','CPT + ACF = powerful data architecture']},
+        {t:'Custom Taxonomy',s:['Hierarchical (like categories) vs flat (like tags)','register_taxonomy() linked to post type','WP_Term_Query: get_terms() with args','Taxonomy archive templates in theme hierarchy']},
+        {t:'Data relationships',s:['ACF Relationship field (bi-directional possible)','Many-to-many patterns using relationship fields','WP_Query: relationship field meta_query','Query related posts by taxonomy with tax_query']},
+      ]},
+      {name:'3.3 WooCommerce (Complete System)',items:[
+        {t:'Store setup & configuration',s:['Setup wizard: location, currency, weight unit','Tax configuration: inclusive/exclusive, tax classes','Payment: general settings, currency decimals','Store notice & shop page assignment']},
+        {t:'Product types',s:['Simple: physical, virtual, downloadable','Variable: attributes + variations (price/stock/image per variant)','Grouped & external/affiliate products','Subscription products (WooCommerce Subscriptions)']},
+        {t:'Attributes & variations',s:['Global vs product-level attributes','Generate all variations automatically','Per-variation: price, stock, SKU, image, weight','Variable product gallery & variation swatches']},
+        {t:'Payment gateways',s:['Razorpay India: test mode + live keys + webhook','Stripe: 3D Secure, SCA, Indian payment methods','PayPal Standard & Express Checkout','COD & Bank Transfer configuration + order notes']},
+        {t:'Shipping & logistics',s:['Flat rate, free shipping, local pickup methods','Shipping zones: India state-level zones','Shiprocket / Delhivery API integration','Conditional free shipping (min order value rule)']},
+        {t:'Order & inventory management',s:['Order lifecycle: pending → processing → completed → refunded','Bulk order status change & export to CSV','Stock management: enable, threshold alerts, backorder','WooCommerce Analytics: revenue, orders, products']},
+        {t:'Cart & checkout UX',s:['WooCommerce Blocks checkout (new)','Custom checkout fields (Flexible Checkout Fields)','Cart abandonment recovery (CartFlows / Retainful)','One-page checkout & express buy-now buttons']},
+        {t:'Tax & GST (India)',s:['GST tax rates by product category','WooCommerce Tax plugin / manual tax class setup','Invoice generation: WooCommerce PDF Invoices & Packing Slips','HSN code in product data for compliance']},
+      ]},
+      {name:'3.4 REST API & Integrations',items:[
+        {t:'WP REST API fundamentals',s:['Built-in endpoints: /wp/v2/posts, /pages, /users, /media','Authentication: Application Passwords (WP 5.6+), JWT','Enable REST for custom CPT: show_in_rest','WP REST API handbook walkthrough']},
+        {t:'Custom REST endpoints',s:['register_rest_route() in plugin/functions','Permission callbacks & nonce verification','Return WP_REST_Response with status codes','Custom endpoint for form submissions or search']},
+        {t:'Third-party API integration',s:['wp_remote_get() / wp_remote_post() (not raw cURL)','API key storage: wp_options or constants in wp-config','Response parsing & WP_Error handling','Transient caching of API responses (set_transient)']},
+        {t:'Webhooks & automation',s:['WooCommerce webhooks: order.created, product.updated','Zapier / Make.com (Integromat) WP integrations','Receive inbound webhooks at custom REST endpoint','HubSpot CRM, Mailchimp, Slack integrations']},
+      ]},
+    ]
+  },
+  {
+    cls:'p4',badge:'Senior',num:'04',
+    title:'Phase 4 — Senior Developer',
+    sub:'Theme Dev, Plugin Dev, Performance & Security Hardening',
+    duration:'10–16 weeks',mods:12,progress:75,
+    tags:['dev'],
+    color:'var(--c4)',dot:'#EF4444',
+    chips:['Duration: 10–16 weeks','12 Modules','40 Topics','Level: Advanced'],
+    skills:['PHP OOP','WP Hooks','Template Hierarchy','Core Web Vitals','WP CLI','PHPUnit','Redis','PHPCS','Gutenberg Blocks'],
+    modules:[
+      {name:'4.1 Theme Development',items:[
+        {t:'HTML to WordPress conversion',s:['Separate HTML into header.php, footer.php, index.php, sidebar.php','wp_head() and wp_footer() — never omit these hooks','style.css theme header: Name, Version, Template (child)','functions.php: add_theme_support() for all features']},
+        {t:'Template hierarchy',s:['index → home → archive → single → page → 404 → search','Template hierarchy visualizer at wphierarchy.com','get_template_part() for reusable partials','Custom page templates via comment: /* Template Name: X */']},
+        {t:'Enqueue scripts & styles',s:['wp_enqueue_scripts hook — never add tags directly to HTML','wp_enqueue_style() with version for cache busting','wp_enqueue_script() with dependency array & in_footer','wp_localize_script() to pass PHP vars to JS']},
+        {t:'The WP Loop & WP_Query',s:['have_posts() / the_post() / wp_reset_postdata() pattern','WP_Query: post_type, posts_per_page, meta_query, tax_query','pre_get_posts action to modify main query without new query','Pagination: paginate_links() & get_pagenum_link()']},
+        {t:'Block themes & Full Site Editing',s:['theme.json: typography, colors, spacing, layout settings','Block templates in /templates/ (HTML files)','Template parts in /parts/ (header, footer, sidebar)','Fluid typography, duotone, and gap support settings']},
+      ]},
+      {name:'4.2 Plugin Development',items:[
+        {t:'Plugin file structure & headers',s:['Plugin Name, Description, Version, Author, License headers','Activation / deactivation hooks: register_activation_hook()','uninstall.php for complete data cleanup on delete','Directory: includes/, admin/, public/, assets/']},
+        {t:'Shortcodes',s:['add_shortcode() registration in init hook','Attributes with shortcode_atts() and defaults','Output buffering with ob_start() for complex HTML','Nested shortcode support: do_shortcode()']},
+        {t:'Custom admin pages & Settings API',s:['add_menu_page() / add_submenu_page() in admin_menu','register_setting() / add_settings_section() / add_settings_field()','Settings page with nonce: wp_nonce_field() + check_admin_referer()','Admin notices: add_action("admin_notices", ...)']},
+        {t:'Actions & Filters (Hooks)',s:['add_action() vs add_filter(): when to use each','Priority (10 default) and accepted_args parameters','Remove 3rd-party hooks: remove_action() / remove_filter()','Custom hooks: do_action() / apply_filters() for extensibility']},
+        {t:'WP Cron',s:['wp_schedule_event() for recurring background tasks','Custom cron intervals via cron_schedules filter','WP Cron vs real server cron (more reliable)','Debug with WP Crontrol plugin']},
+        {t:'Custom DB tables',s:['$wpdb global for safe DB operations','dbDelta() in activation hook to create tables','$wpdb->prepare() to prevent SQL injection','CRUD: $wpdb->insert(), $wpdb->get_results(), $wpdb->update()']},
+      ]},
+      {name:'4.3 WP CLI Mastery',items:[
+        {t:'Core CLI commands',s:['wp core download / install / update','wp plugin/theme install, activate, update --all','wp db export/import/optimize/search-replace','wp user create/list/update/delete']},
+        {t:'Advanced CLI & scripting',s:['Bash scripts using WP CLI for multi-site automation','Bulk: wp post list --format=ids | xargs wp post delete','wp eval-file for custom PHP script execution','wp scaffold plugin/theme for boilerplate generation']},
+      ]},
+      {name:'4.4 Performance Optimization',items:[
+        {t:'Core Web Vitals',s:['LCP < 2.5s: optimise hero image, preload, server response','INP < 200ms: reduce JS execution, defer non-critical','CLS < 0.1: explicit image dimensions, no layout shifts','PageSpeed Insights + Chrome DevTools Lighthouse audit']},
+        {t:'Database optimisation',s:['Delete post revisions: wp db query "DELETE FROM..."','Clean transients & orphaned postmeta (WP-Sweep plugin)','Index analysis with Adminer or Query Monitor plugin','Object caching (Redis/Memcached) for DB query results']},
+        {t:'Asset optimisation',s:['Minify CSS & JS (WP Rocket / Autoptimize)','Defer non-critical JS, async analytics scripts','Remove unused CSS with PurgeCSS approach','Critical CSS extraction & inline for above-fold']},
+        {t:'Server & hosting performance',s:['PHP OPcache: enable & tuning (opcache.memory_consumption=256)','Redis persistent object cache with WP Redis plugin','Nginx FastCGI microcache for dynamic pages','GZIP / Brotli compression at server level']},
+        {t:'CDN integration',s:['Cloudflare: DNS proxy, cache rules, page rules','BunnyCDN / KeyCDN for media & static assets','Cache-Control headers: max-age, s-maxage, stale-while-revalidate','Purge CDN on WP publish via WP Rocket integration']},
+      ]},
+      {name:'4.5 Security Hardening',items:[
+        {t:'wp-config.php hardening',s:['DISALLOW_FILE_EDIT: remove editor from admin','DISALLOW_FILE_MODS: prevent plugin/theme install','DB prefix change from wp_ to custom string','Secure cookies: COOKIE_DOMAIN + HTTPS-only flags']},
+        {t:'File & server security',s:['Protect wp-config.php via htaccess deny','Block PHP execution in /uploads/ via htaccess','UFW firewall: allow only ports 22, 80, 443','Fail2ban for SSH & WP brute force protection']},
+        {t:'Malware detection & response',s:['MalCare / Sucuri scanner — daily scans','Manual file comparison: diff WP core with checksums','Database injection cleanup process step by step','Post-hack checklist: change all passwords, rotate salts, revoke app keys']},
+        {t:'GDPR & cookie compliance',s:['Cookie consent: CookieYes / Complianz plugin setup','Privacy policy generator & data request handling','GDPR-compliant forms: explicit consent checkbox','Data export/deletion workflow for EU users']},
+      ]},
+    ]
+  },
+  {
+    cls:'p5',badge:'Lead Dev',num:'05',
+    title:'Phase 5 — Lead Developer',
+    sub:'Architecture, Code Quality, Headless & Testing',
+    duration:'8–12 weeks',mods:9,progress:88,
+    tags:['dev'],
+    color:'var(--c5)',dot:'#A78BFA',
+    chips:['Duration: 8–12 weeks','9 Modules','28 Topics','Level: Expert'],
+    skills:['Git','CI/CD','Composer','Bedrock','Multisite','WPGraphQL','Next.js','PHPUnit','Playwright','PHPCS'],
+    modules:[
+      {name:'5.1 Git Version Control',items:[
+        {t:'Git workflow for WP projects',s:['.gitignore: exclude wp-config.php, /uploads/, /cache/','Branch strategy: main, staging, feature/x, hotfix/x','Conventional commit messages: feat:, fix:, chore:','Pull request templates & review checklist']},
+        {t:'Automated deployment',s:['Git hooks: post-receive for server auto-deploy','DeployHQ / Buddy.works CI/CD pipeline setup','WP CLI in deploy scripts: search-replace, cache flush','Zero-downtime deploy with maintenance mode toggle']},
+        {t:'Staging & environment workflow',s:['Local → Staging → Production workflow enforced','WP Migrate DB Pro for DB sync with URL rewrite','Environment constants: WP_ENV = local/staging/production','Staging robots.txt noindex + Cloudflare locked']},
+      ]},
+      {name:'5.2 Composer & Modern Stack',items:[
+        {t:'Composer dependency management',s:['composer.json: require, require-dev, autoload PSR-4','WordPress Packagist: wpackagist-plugin/woocommerce','Autoloading custom plugin classes (no more require_once)','composer update best practices (lock file commit)']},
+        {t:'Bedrock WordPress boilerplate',s:['12-factor app approach: env vars via .env','Bedrock directory structure: web/app/plugins, web/app/themes','Trellis Ansible for server provisioning & deploy','WP configs per environment (config/environments/)']},
+      ]},
+      {name:'5.3 WordPress Multisite',items:[
+        {t:'Multisite network setup',s:['Subdomain (blog.site.com) vs subdirectory (site.com/blog)','wp-config.php changes: WP_ALLOW_MULTISITE, MULTISITE','htaccess changes for network routing','Super Admin vs Site Admin capabilities']},
+        {t:'Multisite management',s:['Network-activate plugins & themes for all sites','WP CLI multisite: wp site list/create/delete','Shared user base + per-site roles','Domain mapping (Mercator plugin) for custom domains per site']},
+      ]},
+      {name:'5.4 Headless WordPress',items:[
+        {t:'WPGraphQL setup',s:['Install WPGraphQL + WPGraphQL for ACF plugins','Query posts, pages, menus, ACF fields via GraphQL','Register custom type in WPGraphQL','WPGraphQL IDE for query building']},
+        {t:'Frontend frameworks (decoupled)',s:['Next.js + WP REST API: ISR (revalidate every 60s)','Next.js + WPGraphQL: Static Site Generation with incremental rebuild','Gatsby.js + gatsby-source-wordpress plugin','Nuxt.js + WP REST API (Vue ecosystem)']},
+        {t:'Auth, previews & rebuild',s:['JWT Authentication for WP REST API','Next.js Preview Mode for WP draft previews','Webhooks → Vercel/Netlify deploy hook on publish','CORS headers: add_action("rest_api_init", ...)']},
+      ]},
+      {name:'5.5 Testing & Code Quality',items:[
+        {t:'PHPUnit for WordPress',s:['WP CLI scaffold plugin-tests: generates test bootstrap','WP_UnitTestCase base class: setUp, tearDown','Test factories: $this->factory->post->create()','Mock WP functions with Brain Monkey library']},
+        {t:'CI/CD testing pipeline',s:['GitHub Actions: run PHPUnit on push/PR','Code coverage: Xdebug + PHPUnit --coverage-html','PHPCS with WordPress Coding Standards ruleset','Playwright for E2E testing of WP admin flows']},
+      ]},
+    ]
+  },
+  {
+    cls:'p6',badge:'Team Lead',num:'06',
+    title:'Phase 6 — Team Lead',
+    sub:'Project Management, Client Handling & Agency Operations',
+    duration:'6–10 weeks',mods:9,progress:100,
+    tags:['mgmt'],
+    color:'var(--c6)',dot:'#34D399',
+    chips:['Duration: 6–10 weeks','9 Modules','30 Topics','Level: Leadership'],
+    skills:['Figma','Notion','ClickUp','Loom','Proposals','Pricing Strategy','GST Invoicing','Zapier','Bash Scripting','Code Review'],
+    modules:[
+      {name:'6.1 Project Planning',items:[
+        {t:'Discovery & requirement gathering',s:['Discovery call checklist: goals, audience, competitors, tech stack','Functional vs non-functional requirements doc','Scope of Work (SOW) template with deliverables list','Change Request (CR) process & pricing CR template']},
+        {t:'Wireframing & information architecture',s:['Figma low-fidelity wireframes before any design','Sitemap creation (Octopus.do / Slickplan)','Content inventory spreadsheet','Card sorting for navigation IA (UXPin / Maze)']},
+        {t:'Timeline & milestone planning',s:['Phased: Discovery → Design → Dev → QA → Launch → Handover','Buffer rule: add 20% to every estimate','Gantt chart in Notion / ClickUp / ProjectHuddle','Dependencies mapping & critical path analysis']},
+        {t:'Project management tools',s:['Notion for documentation & wikis','ClickUp / Asana for task management','Slack for client & team communication','Loom for async video updates to clients & team']},
+      ]},
+      {name:'6.2 Team Management',items:[
+        {t:'Task distribution',s:['Match tasks to developer skill levels','Clear task briefs: description, acceptance criteria, links','GitHub Issues + Projects for dev task tracking','Daily async standups via Slack bot (Geekbot)']},
+        {t:'Code review process',s:['PR review checklist: security, performance, WPCS, logic','Pair programming sessions for junior upskilling','Constructive feedback: "what + why + how to fix"','Max 24h turnaround on PR reviews']},
+        {t:'QA process',s:['QA checklist: cross-browser (Chrome/FF/Safari/Edge), mobile, forms, 404, SEO, speed','Staging sign-off before every client reveal','Client UAT (User Acceptance Testing) form','Bug priority: critical (blocker) > major > minor > cosmetic']},
+      ]},
+      {name:'6.3 Client Handling',items:[
+        {t:'Client communication',s:['Set SLA: respond within 4 business hours','Weekly progress report template (% complete + next week)','Project status page (Statuspage / Notion public page)','Under-promise, over-deliver — always']},
+        {t:'Proposal writing',s:['Executive summary: problem statement + your solution','Deliverables list with acceptance criteria','Timeline table + payment milestone schedule','Case studies: before/after metrics, client logo']},
+        {t:'Pricing strategy',s:['Hourly vs project-based vs retainer model comparison','Value-based pricing: charge for ROI, not hours','Paid discovery: Rs 15–30k for SOW + wireframes','Maintenance retainer: Rs 5–20k/month with defined scope']},
+        {t:'Difficult client scenarios',s:['Scope creep: enforce SOW, quote CR for extras','Late payments: 50% upfront, 50% before launch','Revision limits: max 2 rounds per phase in contract','Escalation path: TL → Account Director → Legal']},
+      ]},
+      {name:'6.4 Scaling & Agency Operations',items:[
+        {t:'Reusable template system',s:['Starter theme: brand tokens, common CPTs, ACF groups pre-built','Plugin whitelist: tested, licensed, documented','White-label admin: custom logo, login page, footer','Documentation template for every deliverable type']},
+        {t:'Workflow automation',s:['Zapier: new client form → Notion page + Slack notify + invoice draft','WP site provisioning script: WP CLI + bash (DB, admin, plugins in 2 min)','Automated weekly backup verification report to email','Automated uptime monitoring: UptimeRobot → Slack alerts']},
+        {t:'Business & finance (India)',s:['GST registration: threshold Rs 20L, file GSTR-1 monthly','Professional invoice: GST No, HSN, IGST/CGST+SGST','Profit margin target: 40–60% per project','Tools: Zoho Books / Tally / Freshbooks for Indian accounting']},
+      ]},
+    ]
+  }
+];
+
+let allOpen = false;
+
+function buildPhases() {
+  const container = document.getElementById('phases');
+  container.innerHTML = PHASES.map(buildPhase).join('');
+}
+
+function buildPhase(p) {
+  const modulesHTML = p.modules.map(m => {
+    const itemsHTML = m.items.map(item => {
+      const subsHTML = item.s.map(s => `<div class="sub-item">${s}</div>`).join('');
+      return `<li class="topic-item">
+        <div class="topic-main">${item.t}</div>
+        <div class="sub-list">${subsHTML}</div>
+      </li>`;
+    }).join('');
+    return `<div class="module">
+      <div class="module-head">
+        <div class="module-dot" style="background:${p.dot}"></div>
+        <div class="module-name">${m.name}</div>
+      </div>
+      <ul class="topic-list">${itemsHTML}</ul>
+    </div>`;
+  }).join('');
+
+  const chipsHTML = p.chips.map(c => `<div class="chip">${c}</div>`).join('');
+  const skillsHTML = p.skills.map(s => `<span class="skill-pill">${s}</span>`).join('');
+
+  return `<div class="phase-card ${p.cls}" id="${p.cls}" data-tags="${p.tags.join(',')}">
+    <div class="phase-head" onclick="toggle('${p.cls}')">
+      <div class="phase-number">${p.num}</div>
+      <div class="phase-badge">${p.badge}</div>
+      <div class="phase-text">
+        <div class="phase-title">${p.title}</div>
+        <div class="phase-subtitle">${p.sub}</div>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-duration">${p.duration}</div>
+        <div class="phase-modules">${p.mods} modules</div>
+      </div>
+      <div class="phase-chevron">▾</div>
+    </div>
+    <div class="phase-body" id="body-${p.cls}">
+      <div class="phase-progress">
+        <span class="progress-label">Journey progress</span>
+        <div class="progress-track"><div class="progress-fill" style="width:${p.progress}%"></div></div>
+        <span class="progress-pct">${p.progress}%</span>
+      </div>
+      <div class="phase-chips">${chipsHTML}</div>
+      <div class="module-grid">${modulesHTML}</div>
+      <div class="section-label">Key skills gained in this phase</div>
+      <div class="skills-strip">${skillsHTML}</div>
+    </div>
+  </div>`;
+}
+
+function toggle(id) {
+  const card = document.getElementById(id);
+  const body = document.getElementById(`body-${id}`);
+  const isOpen = card.classList.contains('open');
+  card.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+function toggleAll() {
+  allOpen = !allOpen;
+  PHASES.forEach(p => {
+    const card = document.getElementById(p.cls);
+    const body = document.getElementById(`body-${p.cls}`);
+    if (card) {
+      card.classList.toggle('open', allOpen);
+      body.classList.toggle('open', allOpen);
+    }
+  });
+  document.getElementById('expandBtn').textContent = allOpen ? 'Collapse All' : 'Expand All';
+}
+
+function filter(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  PHASES.forEach(p => {
+    const el = document.getElementById(p.cls);
+    if (!el) return;
+    if (tag === 'all' || p.tags.includes(tag)) {
+      el.style.display = '';
+      el.style.animation = 'fadeUp .3s ease both';
+    } else {
+      el.style.display = 'none';
+    }
+  });
+}
+
+// scroll to top button
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+
+buildPhases();
+</script>
+</body>
+</html>
